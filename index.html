@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한빛고등학교 공간 예약 시스템 | Hanbit Space Link</title>
+    <meta name="description" content="한빛고등학교 동아리실, 음악실, 컴퓨터실, 체육관 예약 및 실시간 잔여 좌석 확인 시스템">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-10 9h3v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8h3L12 3z"/></svg>
+                </div>
+                <div class="brand-text">
+                    <h1>Hanbit Link</h1>
+                    <span>공간 예약 시스템</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" id="nav-dashboard">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>공간 현황판</span>
+                </button>
+                <button class="nav-item" id="nav-my-bookings">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>내 예약 티켓</span>
+                    <span class="badge" id="my-bookings-count">0</span>
+                </button>
+            </nav>
+
+            <div class="school-info-card">
+                <div class="school-logo">
+                    <span>🏫</span>
+                </div>
+                <h3>한빛고등학교</h3>
+                <p>오늘의 배움, 내일의 빛</p>
+                <div class="live-clock" id="live-clock">19:19:25</div>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-title">
+                    <h2>스마트 예약 현황판</h2>
+                    <p>실시간으로 공간을 선택하고 점심시간 및 하교 후의 자리를 예약하세요.</p>
+                </div>
+                <div class="time-slot-selector">
+                    <button class="slot-btn active" id="slot-lunch" data-slot="lunch">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        <div class="btn-lbl">
+                            <strong>점심시간</strong>
+                            <span>12:30 - 13:30</span>
+                        </div>
+                    </button>
+                    <button class="slot-btn" id="slot-after" data-slot="after-school">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+                        <div class="btn-lbl">
+                            <strong>하교 후</strong>
+                            <span>16:30 - 18:00</span>
+                        </div>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Cards Container -->
+            <section class="spaces-grid" id="spaces-grid">
+                <!-- Javascript will render space status cards here dynamically, but we have high fidelity skeleton templates -->
+            </section>
+
+            <!-- Interactive Seat Mapping Section -->
+            <section class="reservation-workspace" id="reservation-workspace" style="display: none;">
+                <div class="workspace-header">
+                    <div class="workspace-title">
+                        <button class="back-btn" id="close-workspace-btn" title="대시보드로 돌아가기">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                            <span>돌아가기</span>
+                        </button>
+                        <h3 id="current-workspace-name">동아리실 예약하기</h3>
+                        <span class="time-badge" id="current-workspace-time">점심시간</span>
+                    </div>
+                    <div class="workspace-legends">
+                        <div class="legend-item"><span class="legend-dot available"></span><span>예약 가능</span></div>
+                        <div class="legend-item"><span class="legend-dot selected"></span><span>선택함</span></div>
+                        <div class="legend-item"><span class="legend-dot occupied"></span><span>사용 중</span></div>
+                    </div>
+                </div>
+
+                <div class="workspace-body">
+                    <!-- Dynamic interactive seat map grid container -->
+                    <div class="seat-map-outer">
+                        <div class="seat-map-screen" id="workspace-screen-label">FRONT / SCREEN</div>
+                        <div class="seat-map-grid" id="seat-map-grid"></div>
+                    </div>
+
+                    <!-- Booking Input Form Side Panel -->
+                    <div class="booking-sidebar">
+                        <div class="sidebar-header">
+                            <h4>선택된 좌석 / 구역</h4>
+                            <span class="selected-seat-badge" id="selected-seat-indicator">좌석을 선택하세요</span>
+                        </div>
+                        
+                        <form id="reservation-form" class="booking-form" onsubmit="return false;">
+                            <div class="form-group">
+                                <label for="student-grade">학년</label>
+                                <select id="student-grade" required>
+                                    <option value="" disabled selected>학년 선택</option>
+                                    <option value="1">1학년</option>
+                                    <option value="2">2학년</option>
+                                    <option value="3">3학년</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="student-class">반</label>
+                                    <input type="number" id="student-class" min="1" max="15" placeholder="예: 3" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="student-number">번호</label>
+                                    <input type="number" id="student-number" min="1" max="35" placeholder="예: 12" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="student-name">이름</label>
+                                <input type="text" id="student-name" placeholder="학생 이름 입력" required>
+                            </div>
+
+                            <div class="form-group" id="extra-option-group">
+                                <label id="extra-option-label" for="student-purpose">사용 목적</label>
+                                <input type="text" id="student-purpose" placeholder="간단히 목적 입력" required>
+                            </div>
+
+                            <button type="submit" class="submit-booking-btn" id="confirm-booking-btn" disabled>
+                                <span>예약 완료하기</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bookings List Section (Viewed when navbar active) -->
+            <section class="my-bookings-section" id="my-bookings-section" style="display: none;">
+                <div class="section-header">
+                    <h3>나의 디지털 예약 티켓</h3>
+                    <p>현재 예약 완료된 정보 및 디지털 입장용 티켓입니다.</p>
+                </div>
+                <div class="tickets-grid" id="tickets-grid">
+                    <!-- Dynamic reservation tickets will render here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Custom Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
